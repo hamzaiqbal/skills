@@ -5,9 +5,14 @@
   },
   "plugins": [
     {
-      "name": "hamza-iqbal-skills",
-      "source": "./",
-      "description": "Collection de skills personnels de Hamza Iqbal pour Claude Code."
+      "name": "redaction",
+      "source": "./plugins/redaction",
+      "description": "Rédaction : humanizer, langage clair et posts LinkedIn."
+    },
+    {
+      "name": "analyse-texte",
+      "source": "./plugins/analyse-texte",
+      "description": "Analyse de texte : résumé (tldr) et nettoyage de transcriptions."
     }
   ]
 }
