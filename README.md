@@ -8,7 +8,8 @@ Dans Claude Code :
 
 ```text
 /plugin marketplace add hamzaiqbal/skills
-/plugin install hamza-iqbal-skills@hamza-iqbal-skills
+/plugin install redaction@hamza-iqbal-skills
+/plugin install analyse-texte@hamza-iqbal-skills
 ```
 
 ## Structure du dépôt
@@ -16,29 +17,33 @@ Dans Claude Code :
 ```text
 .
 ├── .claude-plugin/
-│   ├── plugin.json         # Manifeste du plugin
-│   └── marketplace.json    # Catalogue permettant l'installation via /plugin
-├── skills/
-│   └── <nom-du-skill>/
-│       └── SKILL.md        # Un dossier par skill
+│   └── marketplace.json        # Catalogue des plugins
+├── plugins/
+│   └── <nom-du-plugin>/
+│       ├── .claude-plugin/
+│       │   └── plugin.json     # Manifeste du plugin
+│       └── skills/
+│           └── <nom-du-skill>/
+│               └── SKILL.md    # Un dossier par skill
 ├── LICENSE
 └── README.md
 ```
 
-## Skills disponibles
+## Plugins et skills
 
-| Skill | Rôle |
-| --- | --- |
-| `humanizer` | Retire les marqueurs de texte généré par IA pour un rendu plus naturel. |
-| `langage-clair` | Réécrit ou évalue un texte en langage clair. |
-| `linkedin-post` | Rédige des posts LinkedIn dans le style de Hamza Iqbal. |
-| `structure-transcript` | Nettoie et structure une transcription vocale ou une dictée. |
-| `tldr` | Résume un document, un texte ou une page web en français. |
+| Plugin | Skill | Rôle |
+| --- | --- | --- |
+| `redaction` | `humanizer` | Retire les marqueurs de texte généré par IA pour un rendu plus naturel. |
+| `redaction` | `langage-clair` | Réécrit ou évalue un texte en langage clair. |
+| `redaction` | `linkedin-post` | Rédige des posts LinkedIn dans le style de Hamza Iqbal. |
+| `analyse-texte` | `structure-transcript` | Nettoie et structure une transcription vocale ou une dictée. |
+| `analyse-texte` | `tldr` | Résume un document, un texte ou une page web en français. |
 
+`linkedin-post` appelle `humanizer` : ils restent dans le même plugin.
 
 ## Ajouter un skill
 
-1. Créer un dossier `skills/<nom-du-skill>/` (nom en minuscules, avec des tirets).
+1. Créer un dossier `plugins/<plugin>/skills/<nom-du-skill>/` (nom en minuscules, avec des tirets).
 2. Y ajouter un fichier `SKILL.md` avec un en-tête YAML :
 
    ```markdown
@@ -53,7 +58,7 @@ Dans Claude Code :
    ```
 
 3. Si besoin, ajouter à côté de `SKILL.md` des fichiers de référence, scripts ou modèles.
-4. Incrémenter la `version` dans `.claude-plugin/plugin.json`.
+4. Incrémenter la `version` dans `plugins/<plugin>/.claude-plugin/plugin.json`.
 
 ## Bonnes pratiques
 

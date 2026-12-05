@@ -1,0 +1,9 @@
+{
+  "name": "analyse-texte",
+  "description": "Analyse de texte : résumé (tldr) et nettoyage de transcriptions.",
+  "version": "0.1.0",
+  "author": { "name": "Hamza Iqbal" },
+  "homepage": "https://github.com/hamzaiqbal/skills",
+  "repository": "https://github.com/hamzaiqbal/skills",
+  "license": "MIT"
+}

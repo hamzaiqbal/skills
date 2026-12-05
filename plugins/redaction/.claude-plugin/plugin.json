@@ -1,0 +1,9 @@
+{
+  "name": "redaction",
+  "description": "Rédaction : humanizer, langage clair et posts LinkedIn.",
+  "version": "0.1.0",
+  "author": { "name": "Hamza Iqbal" },
+  "homepage": "https://github.com/hamzaiqbal/skills",
+  "repository": "https://github.com/hamzaiqbal/skills",
+  "license": "MIT"
+}
